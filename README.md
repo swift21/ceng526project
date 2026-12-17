@@ -284,7 +284,7 @@ Full list with reasons: [`reproduction/DEVIATIONS.md`](reproduction/DEVIATIONS.m
 ## 7. Use of AI tools
 
 As the assignment allows, most of the reproduction code was written with an AI coding assistant
-(Claude Code, Anthropic), directed and checked by me.
+(Claude Code, Anthropic), directed and checked by me (Yiğit Eren Durmaz, 333078047).
 
 | Part | Origin |
 |---|---|
@@ -296,6 +296,6 @@ As the assignment allows, most of the reproduction code was written with an AI c
 How the AI-generated code was checked:
 - Every kernel output is compared against exact PyTorch math for every shape and batch size (`check_fix.py`, notebook section 2).
 - Our pipeline reproduces the paper's own reference numbers where the setup matches: FP16 Llama-2-7B WikiText-2
-  perplexity 5.12 and MMLU 41.78 (paper 5.12 / 41.80), GPTQ INT4 perplexity 5.26 (paper 5.27).
+  perplexity 5.12 (paper 5.12) and zero-shot MMLU 41.78 (authors' README 41.80), GPTQ INT4 perplexity 5.26 (paper 5.27).
 - The authors' `bench.py` (only its SM-count lookup adapted) and our timing code give the same speedups.
 - All results come from files written by the runs; the tables above were filled from those files.
