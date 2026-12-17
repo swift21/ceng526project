@@ -12,9 +12,9 @@ course **CENG526 High Performance Artificial Intelligence**.
   (paper: 2.93×). Sparse-MARLIN reaches 5.2×.
 - **Accuracy reproduces only with exact arithmetic.** The authors' kernel has a shared-memory race for group size 128
   at batch > 16: it gives wrong and nondeterministic results. This inflates Llama-2-7B WikiText-2 perplexity from
-  5.26 to 5.73, and the paper's published Llama-2-7B MMLU score for the INT4 model (40.07) matches the buggy kernel
+  5.26 to 5.73, and the authors' published (repository README) Llama-2-7B zero-shot MMLU score for the INT4 model (40.07) matches the buggy kernel
   (ours: 40.09), not the correct one (41.41).
-- **Our fix** (2 hunks) removes the race in both dense and Sparse-MARLIN, at no measurable cost up to batch 32.
+- **Our fix** (3 lines) removes the race in both dense and Sparse-MARLIN, at no measurable cost up to batch 32.
 
 ---
 
@@ -207,6 +207,8 @@ are a larger share of a 1.1B model.
 points. With the real kernel, the authors' version adds +0.47 ppl on 7B (+0.04 on 13B). On 7B it costs 1.3 MMLU
 points more than the fixed version. Its 40.09 is within 0.02 of the published INT4 score. C4 perplexities are not
 comparable to the paper's RedPajama column (different dataset).
+The MMLU values above are the zero-shot numbers from the authors' repository README. The paper's own Table 1
+reports 5-shot MMLU (47.88 → 43.59 for Llama-2-7B); we did not run 5-shot.
 
 ### 5.7 Kernel correctness (not in the paper)
 60 cases: 5 Llama-7B-like shapes × batch {16, 32, 48, 64, 128, 1024} × all SMs or 1 SM, 10 repeated calls each, error
@@ -225,7 +227,7 @@ one group of scales. The kernel loads them only into the first stage's shared-me
 there. When the pipeline refills that slot with the next group's scales, warps still working on the second stage can
 read the new scales.
 
-**Fix** (`reproduction/kernel_fix/fixC.diff`, 2 hunks): every stage loads and reads its own copy of the scales.
+**Fix** (`reproduction/kernel_fix/fixC.diff`, 3 lines): every stage loads and reads its own copy of the scales.
 Upstream issue #45 reports the symptom (on a Jetson Orin) without a cause or a fix.
 
 ### 5.8 Sparse-MARLIN (paper §4, Figs. 12–13): INT4 + 2:4 sparsity

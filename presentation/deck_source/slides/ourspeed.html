@@ -10,7 +10,7 @@
 <table class="t" style="font-size:25px">
 <tr><th>GPU</th><th class="n">FLOP/B</th><th class="n">b<sub>crit</sub></th><th class="n">drops at</th></tr>
 <tr><td>RTX 3060 Laptop*</td><td class="n">78</td><td class="n">≈ 20</td><td class="n">32</td></tr>
-<tr><td>A100 80GB</td><td class="n">153</td><td class="n">≈ 38</td><td class="n">32</td></tr>
+<tr><td>A100 80GB</td><td class="n">161</td><td class="n">≈ 40</td><td class="n">32</td></tr>
 <tr class="hl"><td>A10</td><td class="n">208</td><td class="n">≈ 52</td><td class="n">64</td></tr>
 <tr><td>L4</td><td class="n">403</td><td class="n">≈ 100</td><td class="n">128</td></tr>
 </table>
@@ -18,5 +18,5 @@
 </div>
 </div>
 <div class="pg"></div>
-<aside>This connects the roofline to data. The order in which the curves fall off matches the machine balance: laptop first, then A100 and A10, L4 last. Datasheet numbers: A10 125 TFLOP/s and 600 GB/s; A100 312 and 2039; L4 121 and 300. For the laptop the GeForce datasheet is ambiguous about FP32-accumulate rates, so I used our measured 24 TFLOP/s and 311 GB/s. At b = 64 our A10 gives 2.57 vs the paper's 3.09; the cloud A10 runs at lower clocks and we can't lock them.</aside>
+<aside>This connects the roofline to data. The order in which the curves fall off matches the machine balance: laptop first, then A100 and A10, L4 last. Datasheet numbers: A10 125 TFLOP/s and 600 GB/s; A100 PCIe 312 and 1935; L4 121 and 300. For the laptop the GeForce datasheet is ambiguous about FP32-accumulate rates, so I used our measured 24 TFLOP/s and 311 GB/s. At b = 64 our A10 gives 2.57 vs the paper's 3.09; the cloud A10 runs at lower clocks and we can't lock them.</aside>
 </section>

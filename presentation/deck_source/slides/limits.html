@@ -3,7 +3,7 @@
 <table class="t" style="font-size:31px">
 <tr><th>Difference</th><th>Why</th><th>Effect</th></tr>
 <tr><td>TinyLlama 1.1B on the laptop</td><td>6 GB VRAM can’t hold Llama-2-7B in FP16</td><td>accuracy checked on 7B/13B in the cloud instead</td></tr>
-<tr><td>Own decoder, not vLLM</td><td>vLLM integration out of scope</td><td>end to end ~3–12% lower</td></tr>
+<tr><td>Own decoder, not vLLM</td><td>vLLM integration out of scope</td><td>end to end ~2–14% lower</td></tr>
 <tr><td>C4 instead of RedPajama</td><td>RedPajama sample no longer accessible</td><td>calibration data only</td></tr>
 <tr><td>No 70B / 180B multi-GPU rows</td><td>4–8 GPUs at once, over budget</td><td>Table 2 bottom rows not reproduced</td></tr>
 <tr><td>Sparse-MARLIN accuracy</td><td>needs pruning + distillation training</td><td>speed only</td></tr>

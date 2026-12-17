@@ -4,7 +4,7 @@
 <div class="col">
 <p style="font-size:29px"><b>When.</b> Batch &gt; 16 switches the tile to 64 rows of K. A group of 128 then spans <b>two</b> pipeline stages.</p>
 <p style="font-size:29px"><b>What.</b> Only the first stage of a group loads the scales; the second reads the first one’s slot. But the 4-slot ring already refills that slot with the <b>next</b> group’s scales while slower warps still read it.</p>
-<p style="font-size:29px"><b>Result.</b> Some outputs use the wrong scale: 2–8% error, different on every run.</p>
+<p style="font-size:29px"><b>Result.</b> Some outputs use the wrong scale: up to 8% error, different on every run.</p>
 <p style="font-size:29px"><b>Fix.</b> Every stage loads its own copy of the scales, as the weights already do.</p>
 </div>
 <div class="col" style="flex:0 0 960px">
@@ -27,5 +27,5 @@
 </div>
 </div>
 <div class="pg"></div>
-<aside>Walk through it with the pipeline from the memory slide: four ring slots, slot = pipe. With group 128 and tile K 64, the tile in slot 1 belongs to the same group as slot 0 and reads slot 0's scales. While slot 1 is computed, the prefetch for three stages ahead goes into slot 0 and overwrites its scales with the next group's. Warps that are slower read the new scales. At batch 16 or less the tile is 128 deep, one group per stage, so the bug cannot happen there, which is the case the paper benchmarks most. The fix costs one extra 16-byte scale load per stage: no measurable slowdown. The same bug and fix apply to Sparse-MARLIN.</aside>
+<aside>Walk through it with the pipeline from the memory slide: four ring slots, slot = pipe. With group 128 and tile K 64, the tile in slot 1 belongs to the same group as slot 0 and reads slot 0's scales. While slot 1 is computed, the prefetch for three stages ahead goes into slot 0 and overwrites its scales with the next group's. Warps that are slower read the new scales. At batch 16 or less the tile is 128 deep, one group per stage, so the bug cannot happen there, which is the case the paper benchmarks most. The fix costs one extra 16-byte scale load per stage: on the Fig. 1 benchmark the change is within noise, -2.4 to +2.2 percent. Worst-case error per GPU: laptop 7.5 percent, A10 3.1, L4 2.3, A100 only 0.3. The same bug and fix apply to Sparse-MARLIN, where the fix costs about 4 percent at batch 64.</aside>
 </section>

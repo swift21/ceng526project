@@ -9,7 +9,7 @@
 <tr><td>WikiText-2 perplexity, FP16 → GPTQ INT4</td><td>TinyLlama 1.1B, laptop</td><td class="n">—</td><td class="n">7.77 → 8.15</td></tr>
 </table>
 <div class="row" style="margin-top:48px;gap:72px;flex:0 0 auto">
-<div class="col"><p><b>Perplexity</b> = exp(mean negative log-likelihood per token) on the WikiText-2 test set, 2048-token windows. 5.12 ≈ “as unsure as choosing among 5 tokens”.</p></div>
+<div class="col"><p><b>Perplexity</b> = exp(mean negative log-likelihood per token) on the WikiText-2 test set, 4096-token windows (2048 for TinyLlama). 5.12 ≈ “as unsure as choosing among 5 tokens”.</p></div>
 <div class="col"><p>These INT4 numbers use <b>exact dequantization in PyTorch</b>, the way the paper’s table was made, not the MARLIN kernel. Keep that in mind.</p></div>
 </div>
 <div class="pg"></div>

@@ -1,17 +1,17 @@
 <section id="mmlu">
-<h2>The paper’s INT4 MMLU score matches the buggy kernel, not the correct one</h2>
+<h2>The published INT4 MMLU score matches the buggy kernel, not the correct one</h2>
 <div class="row" style="align-items:flex-start;gap:64px;flex:0 0 auto">
-<div class="col"><p class="big" style="color:#1B2430">41.78</p><p class="bigsub">FP16 (paper 41.80)</p></div>
-<div class="col"><p class="big" style="color:#1B2430">40.07</p><p class="bigsub">paper, INT4 through MARLIN</p></div>
+<div class="col"><p class="big" style="color:#1B2430">41.78</p><p class="bigsub">FP16 (published 41.80)</p></div>
+<div class="col"><p class="big" style="color:#1B2430">40.07</p><p class="bigsub">published, INT4 through MARLIN</p></div>
 <div class="col"><p class="big">40.09</p><p class="bigsub">ours, authors’ kernel</p></div>
 <div class="col"><p class="big blue">41.41</p><p class="bigsub">ours, fixed kernel</p></div>
 </div>
-<p class="note" style="margin:24px 0 56px 0">Llama-2-7B, MMLU zero-shot, the authors’ own eval script and harness version, A10.</p>
+<p class="note" style="margin:24px 0 56px 0">Llama-2-7B, MMLU zero-shot accuracy %, A10. Published values: the authors’ repository README, made with their eval script, which we reused.</p>
 <div class="row" style="gap:96px">
 <div class="col"><p>The real cost of 4-bit on MMLU is about <b>0.4 points</b>, not 1.7. Roughly three quarters of the reported drop is the bug.</p></div>
-<div class="col"><p>On 13B (A100) the effect is smaller: 51.32 authors’ vs 51.64 fixed, paper 51.13.</p></div>
+<div class="col"><p>On 13B (A100) the effect is smaller: 51.32 authors’ vs 51.64 fixed, published 51.13.</p></div>
 <div class="col"><p class="note">We can’t prove their number came from this bug, but it is the only explanation that fits all our runs.</p></div>
 </div>
 <div class="pg"></div>
-<aside>The perplexity table in the paper used exact math, so it never saw the bug. MMLU in their README runs through the kernel, with prompts longer than 16 tokens, so it hits the batch>16 path. The buggy kernel is also nondeterministic: 40.56 at eval batch 8, 40.09 at batch 4.</aside>
+<aside>The perplexity table in the paper used exact math, so it never saw the bug. MMLU in their README runs through the kernel, with prompts longer than 16 tokens, so it hits the batch>16 path. The buggy kernel is also nondeterministic: 40.56 at eval batch 8, 40.09 at batch 4. If asked about the paper itself: its Table 1 reports MMLU 5-shot, 47.88 to 43.59, a 4.3-point drop. We did not run 5-shot, so we can't say how much of that is the bug.</aside>
 </section>
