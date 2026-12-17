@@ -1,0 +1,2 @@
+657a658
+>       __syncthreads(); // FIX(B), from IST-DASLab/marlin#42: finish shared-A reads before smem is reused

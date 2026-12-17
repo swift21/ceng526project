@@ -1,0 +1,23 @@
+# upstream repos (cloned by the README setup commands)
+/marlin/
+/sparse_marlin/
+# large / recreated by the commands
+/reproduction/checkpoints/
+/data/
+/paper/
+# private or course material, not part of the submission
+/archive/
+/qa_prep/
+/slides/
+/study_guide/
+/.claude/
+/submission/
+/SUBMISSION_CHECKLIST.md
+/presentation/deck_source_v1_backup/
+/presentation/figures/beige_originals/
+my notes.txt
+.*.kate-swp
+reproduction/modal_ledger.csv
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

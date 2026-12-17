@@ -1,0 +1,104 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-1XH0tftCtPrKkcPGzCo8Bt
+✓ Created objects.
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/modal_run.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/marlin_reproduction.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/kernel_fix
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/run_mmlu.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/run_marlin_ppl.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/repro_utils.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/run_gptq.py
+├── ✓ Uploaded 
+│   /home/yigit/Desktop/cc/marlin/data/c4-validation.00000-of-00008.json.gz
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/marlin
+└── ✓ Created Function job.
+[budget] spent so far (est.) $3.27; this job worst case $1.98; cap $20.00
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+>> nvidia-smi
+   exit 0
+
+[1AFetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]
+[1AFetching 10 files:  80%|████████  | 8/10 [00:01<00:00,  6.51it/s]
+[1AFetching 10 files:  80%|████████  | 8/10 [00:20<00:05,  2.50s/it]
+[1AFetching 10 files:  90%|█████████ | 9/10 [00:31<00:03,  3.53s/it]
+[1AFetching 10 files: 100%|██████████| 10/10 [00:53<00:00,  5.33s/it]
+[1AFetching 10 files: 100%|██████████| 10/10 [00:53<00:00,  5.33s/it]
+cached gptq_int4.log
+>> python run_mmlu.py  --model hf --model_args pretrained=/root/.cache/huggingface/hub/models--meta-llama--Llama-2-7b-hf/snapshots/01c7f73d771dfac7d292323805ebc428287df4f9,dtype=float16 --tasks mmlu --batch_size 8 --output_path /root/out/results/mmlu/fp16.json
+   exit 1
+>> python run_mmlu.py --kernel original --model hf --model_args pretrained=/root/.cache/huggingface/hub/models--meta-llama--Llama-2-7b-hf/snapshots/01c7f73d771dfac7d292323805ebc428287df4f9,dtype=float16 --tasks mmlu --batch_size 8 --marlin_checkpoint /cache/ckpt/llama2/llama2.marlin.g128 --output_path /root/out/results/mmlu/marlin_original.json
+   exit 0
+>> python run_mmlu.py --kernel fixed --model hf --model_args pretrained=/root/.cache/huggingface/hub/models--meta-llama--Llama-2-7b-hf/snapshots/01c7f73d771dfac7d292323805ebc428287df4f9,dtype=float16 --tasks mmlu --batch_size 8 --marlin_checkpoint /cache/ckpt/llama2/llama2.marlin.g128 --output_path /root/out/results/mmlu/marlin_fixed.json
+[modal-client] 2026-12-16T02:54:56+0300 Loop attempt for _run_app.<locals>.heartbeat failed
+Traceback (most recent call last):
+  File "/home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/modal/_utils/async_utils.py", line 590, in loop_coro
+    await asyncio.wait_for(async_f(), timeout=timeout)
+  File "/home/yigit/anaconda3/envs/marlin/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/modal/runner.py", line 69, in _heartbeat
+    await client._stub.AppHeartbeat(request, retry=Retry(attempt_timeout=HEARTBEAT_TIMEOUT))
+modal.exception.ConflictError: App state is APP_STATE_STOPPED
+[modal-client] 2026-12-16T02:55:11+0300 Loop attempt for _run_app.<locals>.heartbeat failed
+Traceback (most recent call last):
+  File "/home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/modal/_utils/async_utils.py", line 590, in loop_coro
+    await asyncio.wait_for(async_f(), timeout=timeout)
+  File "/home/yigit/anaconda3/envs/marlin/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/modal/runner.py", line 69, in _heartbeat
+    await client._stub.AppHeartbeat(request, retry=Retry(attempt_timeout=HEARTBEAT_TIMEOUT))
+modal.exception.ConflictError: App state is APP_STATE_STOPPED
+WARNING: Logs may not be continuous
+WARNING: Logs may not be continuous
+[budget] this job ~$7.94; total est. $36.42 of $20.00 cap
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/yigit/Desktop/cc/marlin/reproduction/modal_run.py:184 in main          │
+│                                                                              │
+│   183 │   _log({'date': start, 'tag': tag, 'gpu': gpu, 'kind': kind, 'model' │
+│ ❱ 184 │   │     'wall_min': '', 'est_cost_usd': round(worst, 2), 'status': ' │
+│   185 │   t0 = time.time()                                                   │
+│                                                                              │
+│ /home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/modal/_object │
+│ .py:49 in wrapped                                                            │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ /home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/modal/_functi │
+│ ons.py:2106 in remote                                                        │
+│                                                                              │
+│   2105 │   │                                                                 │
+│ ❱ 2106 │   │   return await self._call_function(args, kwargs)                │
+│   2107                                                                       │
+│                                                                              │
+│ /home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/modal/_functi │
+│ ons.py:2041 in _call_function                                                │
+│                                                                              │
+│   2040 │   │                                                                 │
+│ ❱ 2041 │   │   return await invocation.run_function()                        │
+│   2042                                                                       │
+│                                                                              │
+│ /home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/modal/_functi │
+│ ons.py:422 in run_function                                                   │
+│                                                                              │
+│    421 │   │   │   metadata = await self.client.get_input_plane_metadata(sel │
+│ ❱  422 │   │   │   await_response: api_pb2.AttemptAwaitResponse = await self │
+│    423 │   │   │   │   await_request,                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+AuthError: Jwt is expired

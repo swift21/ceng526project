@@ -1,0 +1,33 @@
+experiment,setting,paper (A10),ours (RTX 3060 Laptop),"ours, fixed kernel",ideal ours,paper (3090),paper (A100)
+Fig.1 peak 72k×18k,batch 1,3.87,3.86,3.86,3.88,,
+Fig.1 peak 72k×18k,batch 2,3.87,3.85,3.83,3.88,,
+Fig.1 peak 72k×18k,batch 4,3.87,3.83,3.83,3.88,,
+Fig.1 peak 72k×18k,batch 8,3.89,3.78,3.78,3.89,,
+Fig.1 peak 72k×18k,batch 16,3.89,3.76,3.78,3.9,,
+Fig.1 peak 72k×18k,batch 32,3.82,2.45,2.45,2.59,,
+Fig.1 peak 72k×18k,batch 64,3.09,1.46,1.47,1.35,,
+Fig.1 peak 72k×18k,batch 128,1.55,1.17,1.2,1.12,,
+"Fig.9 layer shapes, batch 16",Llama7B,3.69,4.16,,,3.6,2.22
+"Fig.9 layer shapes, batch 16",Llama13B,3.79,3.79,,,3.69,2.8
+"Fig.9 layer shapes, batch 16",Llama33B,3.83,3.95,,,4.14,3.04
+"Fig.9 layer shapes, batch 16",Llama65B,3.85,3.68,,,4.05,3.2
+"Fig.9 layer shapes, batch 16",Falcon180B,3.74,3.44,,,4.26,3.64
+Fig.10 sustained 72k×18k,batch 1,3.86,3.8,,3.88,,
+Fig.10 sustained 72k×18k,batch 2,3.88,3.42,,4.55,,
+Fig.10 sustained 72k×18k,batch 4,3.89,3.42,,4.56,,
+Fig.10 sustained 72k×18k,batch 8,3.91,3.43,,4.56,,
+Fig.10 sustained 72k×18k,batch 16,3.93,3.34,,4.57,,
+Fig.10 sustained 72k×18k,batch 32,3.27,2.65,,2.96,,
+Fig.10 sustained 72k×18k,batch 64,1.71,1.51,,1.53,,
+Fig.10 sustained 72k×18k,batch 128,1.0,1.15,,1.19,,
+"Correctness, Llama-7B shapes, g128 (16 cases)",cases within 1e-3,not reported,8/16,16/16,,,
+Table 2 e2e decode,batch 1,2.93,2.1,1.79,3.28,2.69,
+Table 2 e2e decode,batch 2,3.19,2.28,2.27,3.28,2.58,
+Table 2 e2e decode,batch 4,3.02,2.22,2.2,3.28,2.52,
+Table 2 e2e decode,batch 8,2.9,2.06,2.13,3.28,2.43,
+Table 2 e2e decode,batch 16,2.74,1.9,1.98,3.28,2.3,
+Table 2 e2e decode,batch 32,2.26,1.54,1.45,3.28,1.84,
+Table 2 e2e decode,batch 64,1.78,1.17,1.17,3.28,1.28,
+Table 2 e2e decode,batch 128,1.2,1.09,1.13,3.28,1.11,
+Accuracy WikiText2 ppl (FP16 → INT4),paper: Llama-2-7B; ours: TinyLlama-1.1B,5.12 → 5.27 (+0.15),7.77 → 8.25 (+0.47),7.77 → 8.15 (+0.37),,,
+Accuracy C4 ppl (FP16 → INT4),paper: Llama-2-7B; ours: TinyLlama-1.1B,RedPajama: 6.14 → 6.30 (+0.16),11.42 → 12.01 (+0.58),11.42 → 11.93 (+0.50),,,

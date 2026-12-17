@@ -1,0 +1,12 @@
+/usr/local/lib/python3.12/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 9120 examples [00:00, 58345.03 examples/s]Generating train split: 18229 examples [00:00, 62420.03 examples/s]Generating train split: 27647 examples [00:00, 65487.56 examples/s]Generating train split: 36991 examples [00:00, 66679.42 examples/s]Generating train split: 45576 examples [00:00, 66827.16 examples/s]Generating train split: 45576 examples [00:00, 65541.01 examples/s]
+/usr/local/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/usr/local/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.33s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:02<00:01,  1.20s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.14s/it]
+280 Marlin layers
+GPTQ INT4 g128 (Marlin kernel, original) {'WikiText2': 4.720704112727833, 'C4': 7.438386998952409}
+GPTQ INT4 g128 (Marlin kernel, fixed) {'WikiText2': 4.678907832066153, 'C4': 7.426055795291959}
+wrote /root/out/results/accuracy_marlin_kernel.csv

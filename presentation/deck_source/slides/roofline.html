@@ -1,0 +1,22 @@
+<section id="roofline">
+<h2>The roofline says 4-bit weights help until about 50 tokens per step</h2>
+<div class="row">
+<div class="col" style="flex:0 0 780px">
+<table class="t" style="font-size:28px">
+<tr><th>A10 machine balance</th><th class="n"></th></tr>
+<tr><td>125 TFLOP/s ÷ 600 GB/s</td><td class="n">≈ 200 FLOP/B</td></tr>
+<tr><td>one INT4 weight = 0.5 B</td><td class="n">100 FLOP “free”</td></tr>
+<tr><td>batch b needs per weight</td><td class="n">2b FLOP</td></tr>
+<tr class="hl"><td>memory-bound while 2b &lt; 100</td><td class="n">b &lt; 50</td></tr>
+<tr><td>FP16 weight = 2 B</td><td class="n">b &lt; 200</td></tr>
+</table>
+<p style="margin-top:32px;font-size:30px">Below ~50: 4× fewer bytes ≈ 4× less time. From 50 to 200 only FP16 is still memory-bound, so the gain shrinks toward 1×.</p>
+</div>
+<div class="col fig">
+<img src="/_blob/ffccdc5d278d83a33d034b767055c902" alt="Paper Figure 11: roofline of MARLIN on an A10 for batch sizes 2 to 2 to the power 16 and four matrix shapes; performance follows the memory-bound slope and then the compute roof" style="width:780px;height:372px">
+<p class="cap">Paper, Fig. 11: MARLIN follows the memory slope, then the compute roof. The ridge point moves with clocks (108.8 vs 208.3 FLOP/B).</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>This is the roofline model from the course: arithmetic intensity versus the machine balance. The paper calls the crossover b_opt. On our hardware: the cloud A10 measures about 150 FLOP/B, so about 38; the laptop 3060 is about 80 FLOP/B, so the speedup drops already after 16 to 20. Same formula, different machine.</aside>
+</section>

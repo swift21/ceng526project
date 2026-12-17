@@ -1,0 +1,20 @@
+<section id="decode">
+<h2>Generating one token means reading every weight of the model once</h2>
+<div class="row" style="align-items:center">
+<div class="col">
+<p class="big">14 GB</p>
+<p class="bigsub">Llama-2-7B in FP16, streamed from DRAM for <b>each</b> new token</p>
+</div>
+<div class="col">
+<p class="big">≈ 23 ms</p>
+<p class="bigsub">lower bound per token on an A10 at 600 GB/s, no matter how fast the Tensor Cores are</p>
+</div>
+<div class="col">
+<p class="big">2 FLOP</p>
+<p class="bigsub">per weight per token: one multiply, one add. The math is tiny next to the memory traffic</p>
+</div>
+</div>
+<p class="rule" style="margin:0">Decode is <b>memory-bound</b>. Shrinking the weights shrinks the time, if the kernel can turn fewer bytes into less time.</p>
+<div class="pg"></div>
+<aside>Prefill processes the whole prompt at once and is compute-bound. Decode generates one token per step, so the weights are re-read for every token. With batch size b, each weight read is shared by b tokens, which is what the next slide is about.</aside>
+</section>

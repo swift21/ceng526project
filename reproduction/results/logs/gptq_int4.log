@@ -1,0 +1,833 @@
+/home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+[run_gptq] NOTE: RedPajama sample is gated -> using C4 shard c4-validation.00000-of-00008.json.gz
+Starting ...
+Ready.
+0 self_attn.q_proj
+Quantizing ...
+time 1.59
+error 99.7570571899414
+0 self_attn.k_proj
+Quantizing ...
+time 1.20
+error 52.86048889160156
+0 self_attn.v_proj
+Quantizing ...
+time 1.27
+error 0.4958805739879608
+0 self_attn.o_proj
+Quantizing ...
+time 1.31
+error 0.01696840487420559
+0 mlp.gate_proj
+Quantizing ...
+time 1.51
+error 41.85942459106445
+0 mlp.up_proj
+Quantizing ...
+time 1.51
+error 36.90834045410156
+0 mlp.down_proj
+Quantizing ...
+time 3.69
+error 0.11858411133289337
+1 self_attn.q_proj
+Quantizing ...
+time 1.49
+error 246.40283203125
+1 self_attn.k_proj
+Quantizing ...
+time 1.25
+error 164.45193481445312
+1 self_attn.v_proj
+Quantizing ...
+time 1.27
+error 3.471219301223755
+1 self_attn.o_proj
+Quantizing ...
+time 1.36
+error 0.19005560874938965
+1 mlp.gate_proj
+Quantizing ...
+time 1.57
+error 109.06756591796875
+1 mlp.up_proj
+Quantizing ...
+time 1.58
+error 96.93379211425781
+1 mlp.down_proj
+Quantizing ...
+time 3.74
+error 0.3852267265319824
+2 self_attn.q_proj
+Quantizing ...
+time 1.56
+error 301.83978271484375
+2 self_attn.k_proj
+Quantizing ...
+time 1.34
+error 169.7208251953125
+2 self_attn.v_proj
+Quantizing ...
+time 1.36
+error 4.406665325164795
+2 self_attn.o_proj
+Quantizing ...
+time 1.40
+error 0.3178998827934265
+2 mlp.gate_proj
+Quantizing ...
+time 1.63
+error 200.50827026367188
+2 mlp.up_proj
+Quantizing ...
+time 1.59
+error 175.8358612060547
+2 mlp.down_proj
+Quantizing ...
+time 3.86
+error 20.97553062438965
+3 self_attn.q_proj
+Quantizing ...
+time 1.55
+error 580.0164794921875
+3 self_attn.k_proj
+Quantizing ...
+time 1.34
+error 247.90797424316406
+3 self_attn.v_proj
+Quantizing ...
+time 1.36
+error 11.69953727722168
+3 self_attn.o_proj
+Quantizing ...
+time 1.38
+error 0.29776084423065186
+3 mlp.gate_proj
+Quantizing ...
+time 1.61
+error 275.166259765625
+3 mlp.up_proj
+Quantizing ...
+time 1.60
+error 239.63311767578125
+3 mlp.down_proj
+Quantizing ...
+time 3.74
+error 1.3935904502868652
+4 self_attn.q_proj
+Quantizing ...
+time 1.52
+error 1128.7685546875
+4 self_attn.k_proj
+Quantizing ...
+time 1.30
+error 577.5045166015625
+4 self_attn.v_proj
+Quantizing ...
+time 1.31
+error 19.246265411376953
+4 self_attn.o_proj
+Quantizing ...
+time 1.39
+error 0.5328494906425476
+4 mlp.gate_proj
+Quantizing ...
+time 1.63
+error 378.5865478515625
+4 mlp.up_proj
+Quantizing ...
+time 1.60
+error 319.7445068359375
+4 mlp.down_proj
+Quantizing ...
+time 3.74
+error 2.1231021881103516
+5 self_attn.q_proj
+Quantizing ...
+time 1.43
+error 866.6956787109375
+5 self_attn.k_proj
+Quantizing ...
+time 1.24
+error 409.3753662109375
+5 self_attn.v_proj
+Quantizing ...
+time 1.27
+error 18.627395629882812
+5 self_attn.o_proj
+Quantizing ...
+time 1.36
+error 0.653116762638092
+5 mlp.gate_proj
+Quantizing ...
+time 1.55
+error 496.9505920410156
+5 mlp.up_proj
+Quantizing ...
+time 1.54
+error 408.9634094238281
+5 mlp.down_proj
+Quantizing ...
+time 3.63
+error 3.2631402015686035
+6 self_attn.q_proj
+Quantizing ...
+time 1.45
+error 1021.989990234375
+6 self_attn.k_proj
+Quantizing ...
+time 1.24
+error 449.74072265625
+6 self_attn.v_proj
+Quantizing ...
+time 1.28
+error 21.40561294555664
+6 self_attn.o_proj
+Quantizing ...
+time 1.35
+error 0.9842648506164551
+6 mlp.gate_proj
+Quantizing ...
+time 1.51
+error 601.2332763671875
+6 mlp.up_proj
+Quantizing ...
+time 1.54
+error 466.93084716796875
+6 mlp.down_proj
+Quantizing ...
+time 3.59
+error 4.673153400421143
+7 self_attn.q_proj
+Quantizing ...
+time 1.45
+error 1235.9208984375
+7 self_attn.k_proj
+Quantizing ...
+time 1.23
+error 433.76031494140625
+7 self_attn.v_proj
+Quantizing ...
+time 1.27
+error 32.6400146484375
+7 self_attn.o_proj
+Quantizing ...
+time 1.41
+error 1.9307239055633545
+7 mlp.gate_proj
+Quantizing ...
+time 1.60
+error 816.11669921875
+7 mlp.up_proj
+Quantizing ...
+time 1.70
+error 535.6764526367188
+7 mlp.down_proj
+Quantizing ...
+time 3.68
+error 81.07946014404297
+8 self_attn.q_proj
+Quantizing ...
+time 1.50
+error 1961.722412109375
+8 self_attn.k_proj
+Quantizing ...
+time 1.30
+error 851.5751953125
+8 self_attn.v_proj
+Quantizing ...
+time 1.32
+error 43.01238250732422
+8 self_attn.o_proj
+Quantizing ...
+time 1.36
+error 1.8809497356414795
+8 mlp.gate_proj
+Quantizing ...
+time 1.54
+error 875.832763671875
+8 mlp.up_proj
+Quantizing ...
+time 1.52
+error 636.8563232421875
+8 mlp.down_proj
+Quantizing ...
+time 3.63
+error 8.721908569335938
+9 self_attn.q_proj
+Quantizing ...
+time 1.46
+error 1173.37646484375
+9 self_attn.k_proj
+Quantizing ...
+time 1.25
+error 494.00067138671875
+9 self_attn.v_proj
+Quantizing ...
+time 1.28
+error 29.81720733642578
+9 self_attn.o_proj
+Quantizing ...
+time 1.36
+error 3.7355194091796875
+9 mlp.gate_proj
+Quantizing ...
+time 1.52
+error 1013.2167358398438
+9 mlp.up_proj
+Quantizing ...
+time 1.51
+error 693.8876342773438
+9 mlp.down_proj
+Quantizing ...
+time 3.67
+error 11.642616271972656
+10 self_attn.q_proj
+Quantizing ...
+time 1.44
+error 1291.529541015625
+10 self_attn.k_proj
+Quantizing ...
+time 1.26
+error 559.2538452148438
+10 self_attn.v_proj
+Quantizing ...
+time 1.29
+error 32.704776763916016
+10 self_attn.o_proj
+Quantizing ...
+time 1.38
+error 4.132603645324707
+10 mlp.gate_proj
+Quantizing ...
+time 1.53
+error 1056.177978515625
+10 mlp.up_proj
+Quantizing ...
+time 1.52
+error 766.0630493164062
+10 mlp.down_proj
+Quantizing ...
+time 3.72
+error 13.016744613647461
+11 self_attn.q_proj
+Quantizing ...
+time 1.48
+error 1833.510498046875
+11 self_attn.k_proj
+Quantizing ...
+time 1.27
+error 664.31982421875
+11 self_attn.v_proj
+Quantizing ...
+time 1.31
+error 42.58317565917969
+11 self_attn.o_proj
+Quantizing ...
+time 1.43
+error 6.382232666015625
+11 mlp.gate_proj
+Quantizing ...
+time 1.55
+error 1205.357177734375
+11 mlp.up_proj
+Quantizing ...
+time 1.53
+error 857.9898681640625
+11 mlp.down_proj
+Quantizing ...
+time 3.66
+error 16.129684448242188
+12 self_attn.q_proj
+Quantizing ...
+time 1.45
+error 1351.9578857421875
+12 self_attn.k_proj
+Quantizing ...
+time 1.25
+error 572.6093139648438
+12 self_attn.v_proj
+Quantizing ...
+time 1.28
+error 51.03748321533203
+12 self_attn.o_proj
+Quantizing ...
+time 1.36
+error 8.39062213897705
+12 mlp.gate_proj
+Quantizing ...
+time 1.54
+error 1465.54052734375
+12 mlp.up_proj
+Quantizing ...
+time 1.57
+error 958.2333374023438
+12 mlp.down_proj
+Quantizing ...
+time 3.82
+error 22.346534729003906
+13 self_attn.q_proj
+Quantizing ...
+time 1.50
+error 1515.667724609375
+13 self_attn.k_proj
+Quantizing ...
+time 1.43
+error 657.4388427734375
+13 self_attn.v_proj
+Quantizing ...
+time 1.28
+error 42.91501235961914
+13 self_attn.o_proj
+Quantizing ...
+time 1.34
+error 10.84100341796875
+13 mlp.gate_proj
+Quantizing ...
+time 1.53
+error 1598.282958984375
+13 mlp.up_proj
+Quantizing ...
+time 1.58
+error 1067.806396484375
+13 mlp.down_proj
+Quantizing ...
+time 3.75
+error 28.87191390991211
+14 self_attn.q_proj
+Quantizing ...
+time 1.46
+error 1428.5069580078125
+14 self_attn.k_proj
+Quantizing ...
+time 1.21
+error 641.146728515625
+14 self_attn.v_proj
+Quantizing ...
+time 1.23
+error 48.63284683227539
+14 self_attn.o_proj
+Quantizing ...
+time 1.41
+error 16.96011734008789
+14 mlp.gate_proj
+Quantizing ...
+time 1.48
+error 1706.437744140625
+14 mlp.up_proj
+Quantizing ...
+time 1.49
+error 1197.0001220703125
+14 mlp.down_proj
+Quantizing ...
+time 3.70
+error 37.19037628173828
+15 self_attn.q_proj
+Quantizing ...
+time 1.46
+error 2022.368408203125
+15 self_attn.k_proj
+Quantizing ...
+time 1.38
+error 691.5784912109375
+15 self_attn.v_proj
+Quantizing ...
+time 1.37
+error 83.37689971923828
+15 self_attn.o_proj
+Quantizing ...
+time 1.42
+error 15.443315505981445
+15 mlp.gate_proj
+Quantizing ...
+time 1.65
+error 1885.908203125
+15 mlp.up_proj
+Quantizing ...
+time 1.77
+error 1358.69384765625
+15 mlp.down_proj
+Quantizing ...
+time 4.12
+error 58.672935485839844
+16 self_attn.q_proj
+Quantizing ...
+time 1.53
+error 2013.98974609375
+16 self_attn.k_proj
+Quantizing ...
+time 1.36
+error 682.507568359375
+16 self_attn.v_proj
+Quantizing ...
+time 1.47
+error 75.19241333007812
+16 self_attn.o_proj
+Quantizing ...
+time 1.47
+error 17.936559677124023
+16 mlp.gate_proj
+Quantizing ...
+time 1.67
+error 2402.3115234375
+16 mlp.up_proj
+Quantizing ...
+time 1.66
+error 1635.236572265625
+16 mlp.down_proj
+Quantizing ...
+time 3.96
+error 95.26203155517578
+17 self_attn.q_proj
+Quantizing ...
+time 1.60
+error 1847.3438720703125
+17 self_attn.k_proj
+Quantizing ...
+time 1.27
+error 712.3596801757812
+17 self_attn.v_proj
+Quantizing ...
+time 1.30
+error 144.6796875
+17 self_attn.o_proj
+Quantizing ...
+time 1.37
+error 23.344329833984375
+17 mlp.gate_proj
+Quantizing ...
+time 1.55
+error 2721.82666015625
+17 mlp.up_proj
+Quantizing ...
+time 1.53
+error 1928.548828125
+17 mlp.down_proj
+Quantizing ...
+time 3.70
+error 110.8716812133789
+18 self_attn.q_proj
+Quantizing ...
+time 1.47
+error 2028.58837890625
+18 self_attn.k_proj
+Quantizing ...
+time 1.26
+error 804.4534301757812
+18 self_attn.v_proj
+Quantizing ...
+time 1.29
+error 229.80166625976562
+18 self_attn.o_proj
+Quantizing ...
+time 1.37
+error 34.28071594238281
+18 mlp.gate_proj
+Quantizing ...
+time 1.55
+error 3237.808837890625
+18 mlp.up_proj
+Quantizing ...
+time 1.53
+error 2328.03857421875
+18 mlp.down_proj
+Quantizing ...
+time 3.72
+error 175.1171417236328
+19 self_attn.q_proj
+Quantizing ...
+time 1.49
+error 1906.626708984375
+19 self_attn.k_proj
+Quantizing ...
+time 1.28
+error 719.5241088867188
+19 self_attn.v_proj
+Quantizing ...
+time 1.31
+error 249.63841247558594
+19 self_attn.o_proj
+Quantizing ...
+time 1.39
+error 43.0188102722168
+19 mlp.gate_proj
+Quantizing ...
+time 1.56
+error 3762.287841796875
+19 mlp.up_proj
+Quantizing ...
+time 1.55
+error 2821.76318359375
+19 mlp.down_proj
+Quantizing ...
+time 3.78
+error 279.27880859375
+20 self_attn.q_proj
+Quantizing ...
+time 1.46
+error 1933.1038818359375
+20 self_attn.k_proj
+Quantizing ...
+time 1.25
+error 725.90283203125
+20 self_attn.v_proj
+Quantizing ...
+time 1.31
+error 185.21031188964844
+20 self_attn.o_proj
+Quantizing ...
+time 1.38
+error 57.741127014160156
+20 mlp.gate_proj
+Quantizing ...
+time 1.57
+error 4317.1953125
+20 mlp.up_proj
+Quantizing ...
+time 1.55
+error 3318.38134765625
+20 mlp.down_proj
+Quantizing ...
+time 3.77
+error 446.8316650390625
+21 self_attn.q_proj
+Quantizing ...
+time 1.49
+error 2101.811279296875
+21 self_attn.k_proj
+Quantizing ...
+time 1.26
+error 747.14697265625
+21 self_attn.v_proj
+Quantizing ...
+time 1.27
+error 245.11886596679688
+21 self_attn.o_proj
+Quantizing ...
+time 1.36
+error 104.00604248046875
+21 mlp.gate_proj
+Quantizing ...
+time 1.55
+error 5579.970703125
+21 mlp.up_proj
+Quantizing ...
+time 1.53
+error 3536.104248046875
+21 mlp.down_proj
+Quantizing ...
+time 3.77
+error 826.047119140625
+370.27941489219666
+wikitext2
+Evaluating ...
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+8.148345947265625
+[run_gptq] NOTE: RedPajama sample is gated -> using C4 shard c4-validation.00000-of-00008.json.gz
+red
+Evaluating ...
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+11.9264497756958
+Packing ...
+model.layers.0.self_attn.q_proj
+model.layers.0.self_attn.k_proj
+model.layers.0.self_attn.v_proj
+model.layers.0.self_attn.o_proj
+model.layers.0.mlp.gate_proj
+model.layers.0.mlp.up_proj
+model.layers.0.mlp.down_proj
+model.layers.1.self_attn.q_proj
+model.layers.1.self_attn.k_proj
+model.layers.1.self_attn.v_proj
+model.layers.1.self_attn.o_proj
+model.layers.1.mlp.gate_proj
+model.layers.1.mlp.up_proj
+model.layers.1.mlp.down_proj
+model.layers.2.self_attn.q_proj
+model.layers.2.self_attn.k_proj
+model.layers.2.self_attn.v_proj
+model.layers.2.self_attn.o_proj
+model.layers.2.mlp.gate_proj
+model.layers.2.mlp.up_proj
+model.layers.2.mlp.down_proj
+model.layers.3.self_attn.q_proj
+model.layers.3.self_attn.k_proj
+model.layers.3.self_attn.v_proj
+model.layers.3.self_attn.o_proj
+model.layers.3.mlp.gate_proj
+model.layers.3.mlp.up_proj
+model.layers.3.mlp.down_proj
+model.layers.4.self_attn.q_proj
+model.layers.4.self_attn.k_proj
+model.layers.4.self_attn.v_proj
+model.layers.4.self_attn.o_proj
+model.layers.4.mlp.gate_proj
+model.layers.4.mlp.up_proj
+model.layers.4.mlp.down_proj
+model.layers.5.self_attn.q_proj
+model.layers.5.self_attn.k_proj
+model.layers.5.self_attn.v_proj
+model.layers.5.self_attn.o_proj
+model.layers.5.mlp.gate_proj
+model.layers.5.mlp.up_proj
+model.layers.5.mlp.down_proj
+model.layers.6.self_attn.q_proj
+model.layers.6.self_attn.k_proj
+model.layers.6.self_attn.v_proj
+model.layers.6.self_attn.o_proj
+model.layers.6.mlp.gate_proj
+model.layers.6.mlp.up_proj
+model.layers.6.mlp.down_proj
+model.layers.7.self_attn.q_proj
+model.layers.7.self_attn.k_proj
+model.layers.7.self_attn.v_proj
+model.layers.7.self_attn.o_proj
+model.layers.7.mlp.gate_proj
+model.layers.7.mlp.up_proj
+model.layers.7.mlp.down_proj
+model.layers.8.self_attn.q_proj
+model.layers.8.self_attn.k_proj
+model.layers.8.self_attn.v_proj
+model.layers.8.self_attn.o_proj
+model.layers.8.mlp.gate_proj
+model.layers.8.mlp.up_proj
+model.layers.8.mlp.down_proj
+model.layers.9.self_attn.q_proj
+model.layers.9.self_attn.k_proj
+model.layers.9.self_attn.v_proj
+model.layers.9.self_attn.o_proj
+model.layers.9.mlp.gate_proj
+model.layers.9.mlp.up_proj
+model.layers.9.mlp.down_proj
+model.layers.10.self_attn.q_proj
+model.layers.10.self_attn.k_proj
+model.layers.10.self_attn.v_proj
+model.layers.10.self_attn.o_proj
+model.layers.10.mlp.gate_proj
+model.layers.10.mlp.up_proj
+model.layers.10.mlp.down_proj
+model.layers.11.self_attn.q_proj
+model.layers.11.self_attn.k_proj
+model.layers.11.self_attn.v_proj
+model.layers.11.self_attn.o_proj
+model.layers.11.mlp.gate_proj
+model.layers.11.mlp.up_proj
+model.layers.11.mlp.down_proj
+model.layers.12.self_attn.q_proj
+model.layers.12.self_attn.k_proj
+model.layers.12.self_attn.v_proj
+model.layers.12.self_attn.o_proj
+model.layers.12.mlp.gate_proj
+model.layers.12.mlp.up_proj
+model.layers.12.mlp.down_proj
+model.layers.13.self_attn.q_proj
+model.layers.13.self_attn.k_proj
+model.layers.13.self_attn.v_proj
+model.layers.13.self_attn.o_proj
+model.layers.13.mlp.gate_proj
+model.layers.13.mlp.up_proj
+model.layers.13.mlp.down_proj
+model.layers.14.self_attn.q_proj
+model.layers.14.self_attn.k_proj
+model.layers.14.self_attn.v_proj
+model.layers.14.self_attn.o_proj
+model.layers.14.mlp.gate_proj
+model.layers.14.mlp.up_proj
+model.layers.14.mlp.down_proj
+model.layers.15.self_attn.q_proj
+model.layers.15.self_attn.k_proj
+model.layers.15.self_attn.v_proj
+model.layers.15.self_attn.o_proj
+model.layers.15.mlp.gate_proj
+model.layers.15.mlp.up_proj
+model.layers.15.mlp.down_proj
+model.layers.16.self_attn.q_proj
+model.layers.16.self_attn.k_proj
+model.layers.16.self_attn.v_proj
+model.layers.16.self_attn.o_proj
+model.layers.16.mlp.gate_proj
+model.layers.16.mlp.up_proj
+model.layers.16.mlp.down_proj
+model.layers.17.self_attn.q_proj
+model.layers.17.self_attn.k_proj
+model.layers.17.self_attn.v_proj
+model.layers.17.self_attn.o_proj
+model.layers.17.mlp.gate_proj
+model.layers.17.mlp.up_proj
+model.layers.17.mlp.down_proj
+model.layers.18.self_attn.q_proj
+model.layers.18.self_attn.k_proj
+model.layers.18.self_attn.v_proj
+model.layers.18.self_attn.o_proj
+model.layers.18.mlp.gate_proj
+model.layers.18.mlp.up_proj
+model.layers.18.mlp.down_proj
+model.layers.19.self_attn.q_proj
+model.layers.19.self_attn.k_proj
+model.layers.19.self_attn.v_proj
+model.layers.19.self_attn.o_proj
+model.layers.19.mlp.gate_proj
+model.layers.19.mlp.up_proj
+model.layers.19.mlp.down_proj
+model.layers.20.self_attn.q_proj
+model.layers.20.self_attn.k_proj
+model.layers.20.self_attn.v_proj
+model.layers.20.self_attn.o_proj
+model.layers.20.mlp.gate_proj
+model.layers.20.mlp.up_proj
+model.layers.20.mlp.down_proj
+model.layers.21.self_attn.q_proj
+model.layers.21.self_attn.k_proj
+model.layers.21.self_attn.v_proj
+model.layers.21.self_attn.o_proj
+model.layers.21.mlp.gate_proj
+model.layers.21.mlp.up_proj
+model.layers.21.mlp.down_proj
+Done.

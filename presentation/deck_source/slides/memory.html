@@ -1,0 +1,19 @@
+<section id="memory">
+<h2>Keep the weight stream flowing: bypass L1, protect L2, prefetch ahead</h2>
+<div class="row">
+<div class="col fig" style="flex:0 0 600px">
+<img src="/_blob/20238c7734453abafa03744b1072cc08" alt="Paper Figure 2: Ampere memory hierarchy from DRAM through L2, L1 and shared memory to registers and Tensor Cores, showing a load without async copy, with async copy through L1, and with async copy bypassing L1" style="width:560px;height:443px">
+<p class="cap">Paper, Fig. 2: path ③, cp.async straight from L2 to shared memory, skipping L1 and registers.</p>
+</div>
+<div class="col">
+<p style="font-size:30px"><b>L1 skip.</b> Each weight is used once, so <span class="mono">cp.async</span> copies it to shared memory without going through L1 or registers.</p>
+<p style="font-size:30px"><b>Evict-first in L2.</b> Every SM re-reads the small activation block A; weights carry an eviction hint so they don’t push A out of L2.</p>
+<div style="display:flex;gap:32px;align-items:center;margin-top:12px">
+<div class="fig" style="padding:12px;flex:0 0 auto"><img src="/_blob/de3e23d283be6b88fae066d643525ac2" alt="Paper Figure 3: levels of pipelining; loading weights from HBM, A from L2, both into shared memory, dequantizing and Tensor Core math run several steps apart" style="width:330px;height:276px"></div>
+<p style="margin:0;font-size:30px"><b>4-stage pipeline.</b> While tile <i>i</i> is multiplied, tiles <i>i+1 … i+3</i> are already in flight (paper, Fig. 3).</p>
+</div>
+</div>
+</div>
+<div class="pg"></div>
+<aside>All three are course topics: memory hierarchy, cp.async with L1 bypass, and latency hiding by pipelining. The condition in the paper's Eq. 1 is that reading A from L2 must be cheaper than reading weights from DRAM, so DRAM stays the only bottleneck.</aside>
+</section>

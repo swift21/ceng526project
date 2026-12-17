@@ -1,0 +1,7 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+ "sms": 30,
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "sparse_marlin_commit": "69c618a"
+}

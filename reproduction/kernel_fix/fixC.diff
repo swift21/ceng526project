@@ -1,0 +1,18 @@
+404,405c404,408
+<       // Only fetch scales if this tile starts a new group
+<       if (group_blocks != -1 && pipe % (group_blocks / thread_k_blocks) == 0) {
+---
+>       // FIX(C): fetch the group scales into *every* stage (not only the stage that starts a group) and advance to the
+>       // next group after its last tile. In the original, stages that share a group read the scales of the group's
+>       // first stage, which the pipeline overwrites with the next group's scales (cp.async from a fast warp) while
+>       // slower warps may still be loading them -> wrong, non-deterministic results for groupsize 128 + thread_k 64.
+>       if (group_blocks != -1) {
+409c412,413
+<         s_gl_rd += s_gl_rd_delta;
+---
+>         if ((pipe + 1) % (group_blocks / thread_k_blocks) == 0)
+>           s_gl_rd += s_gl_rd_delta;
+430c434
+<       int4* sh_s_stage = sh_s + s_sh_stage * ((group_blocks / thread_k_blocks) * (pipe / (group_blocks / thread_k_blocks)));
+---
+>       int4* sh_s_stage = sh_s + s_sh_stage * pipe; // FIX(C): each stage reads its own copy of the scales

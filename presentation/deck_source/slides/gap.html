@@ -1,0 +1,16 @@
+<section id="gap">
+<h2>Before MARLIN, 4-bit kernels lost their speedup after 1–4 users</h2>
+<div class="row" style="align-items:center">
+<div class="col fig" style="flex:0 0 1000px">
+<img src="/_blob/449555c2e17d38baf96d2b9c5cae4c0f" alt="Paper Figure 1: speedup over FP16 versus batch size on an A10 for a 72k by 18k matrix; MARLIN stays near the ideal 3.87 up to batch 32, while torch-nightly, ExLlamaV2, AWQ and bitsandbytes fall below 2 by batch 8 to 16" style="width:950px;height:480px">
+<p class="cap">Paper, Fig. 1: 72k × 18k layer, A10, group size 128.</p>
+</div>
+<div class="col">
+<p>Existing kernels did the dequantization well for <b>one</b> token, but each extra token re-did the work or lost the memory pipeline.</p>
+<p>Servers batch 16–64 requests, so in practice the 4-bit model was <b>not faster</b> than FP16.</p>
+<p><b>Goal:</b> stay on the ideal line up to b ≈ 50 the roofline allows.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>Point at the gap between the MARLIN line and the others at batch 16 to 32. That gap is the whole contribution: the hardware allows near 4x there, and earlier kernels did not get it.</aside>
+</section>

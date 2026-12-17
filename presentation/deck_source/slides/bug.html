@@ -1,0 +1,31 @@
+<section id="bug">
+<h2>Then the outputs stopped matching: a race on the group scales</h2>
+<div class="row" style="gap:56px">
+<div class="col">
+<p style="font-size:29px"><b>When.</b> Batch &gt; 16 switches the tile to 64 rows of K. A group of 128 then spans <b>two</b> pipeline stages.</p>
+<p style="font-size:29px"><b>What.</b> Only the first stage of a group loads the scales; the second reads the first one’s slot. But the 4-slot ring already refills that slot with the <b>next</b> group’s scales while slower warps still read it.</p>
+<p style="font-size:29px"><b>Result.</b> Some outputs use the wrong scale: 2–8% error, different on every run.</p>
+<p style="font-size:29px"><b>Fix.</b> Every stage loads its own copy of the scales, as the weights already do.</p>
+</div>
+<div class="col" style="flex:0 0 960px">
+<pre class="code" style="font-size:19px"><span class="cm">// fetch_to_shared(): copy one tile into ring slot `pipe`</span>
+<span class="del">- if (group_blocks != -1 &amp;&amp;</span>
+<span class="del">-     pipe % (group_blocks/thread_k_blocks) == 0) {</span>
+<span class="add">+ if (group_blocks != -1) {        // every stage</span>
+    int4* sh_s_stage = sh_s + s_sh_stage * pipe;
+    cp_async4_stream(&amp;sh_s_stage[s_sh_wr], &amp;s[s_gl_rd]);
+<span class="del">-   s_gl_rd += s_gl_rd_delta;</span>
+<span class="add">+   if ((pipe + 1) % (group_blocks/thread_k_blocks) == 0)</span>
+<span class="add">+     s_gl_rd += s_gl_rd_delta;     // next group after its last tile</span>
+  }
+
+<span class="cm">// fetch_to_registers(): read the scales for slot `pipe`</span>
+<span class="del">- sh_s_stage = sh_s + s_sh_stage * ((group_blocks/thread_k_blocks)</span>
+<span class="del">-              * (pipe / (group_blocks/thread_k_blocks)));</span>
+<span class="add">+ sh_s_stage = sh_s + s_sh_stage * pipe;   // own slot</span></pre>
+<p class="note" style="margin-top:12px">marlin_cuda_kernel.cu, 3 lines changed. Reported upstream as issue #45 without a cause; not fixed there.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>Walk through it with the pipeline from the memory slide: four ring slots, slot = pipe. With group 128 and tile K 64, the tile in slot 1 belongs to the same group as slot 0 and reads slot 0's scales. While slot 1 is computed, the prefetch for three stages ahead goes into slot 0 and overwrites its scales with the next group's. Warps that are slower read the new scales. At batch 16 or less the tile is 128 deep, one group per stage, so the bug cannot happen there, which is the case the paper benchmarks most. The fix costs one extra 16-byte scale load per stage: no measurable slowdown. The same bug and fix apply to Sparse-MARLIN.</aside>
+</section>

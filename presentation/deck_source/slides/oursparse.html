@@ -1,0 +1,15 @@
+<section id="oursparse">
+<h2>Sparse-MARLIN: 5.2× on the A10, a 30–39% gain over dense MARLIN</h2>
+<div class="row" style="align-items:center">
+<div class="col" style="flex:0 0 1060px">
+<img src="/_blob/0fbd8629de73772dc5c5fc1b015eeab2" alt="Our measurements: Sparse-MARLIN and dense MARLIN speedup over FP16 versus batch size on the A10 and the RTX 3060 Laptop. Sparse stays near 5.2 up to batch 32 on the A10 and 8 on the laptop; dense stays near 3.9" style="width:1060px;height:598px">
+</div>
+<div class="col">
+<p><b>A10:</b> 5.18–5.21× up to b = 32, against an ideal of 5.12×.</p>
+<p><b>Over dense:</b> 1.30–1.39× on the A10, up to 1.66× on the laptop. The paper says “up to 65%”.</p>
+<p class="note">Speed only: the paper’s sparse accuracy needs pruning plus fine-tuning we did not redo.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>On the A10 dense MARLIN stays memory-bound longer, so sparsity has less compute to save; on the laptop the gain is larger, which is where "up to 65%" fits best.</aside>
+</section>

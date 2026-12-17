@@ -1,0 +1,36 @@
+groupsize=128
+
+ideal
+batch=0001: s=0.00220, TFLOP/s=000.214, GB/s=0055.299, speedup=2.37
+batch=0002: s=0.00149, TFLOP/s=000.633, GB/s=0081.643, speedup=6.60
+batch=0004: s=0.00039, TFLOP/s=004.872, GB/s=0314.788, speedup=42.99
+batch=0008: s=0.00198, TFLOP/s=001.907, GB/s=0061.759, speedup=3.25
+batch=0016: s=0.00214, TFLOP/s=003.534, GB/s=0057.518, speedup=4.57
+batch=0032: s=0.00436, TFLOP/s=003.463, GB/s=0028.462, speedup=4.00
+batch=0064: s=0.00143, TFLOP/s=021.104, GB/s=0088.448, speedup=1.09
+batch=0128: s=0.00378, TFLOP/s=015.974, GB/s=0034.775, speedup=3.71
+
+Llama7B
+batch=0016: s=0.00412, TFLOP/s=001.546, GB/s=0025.409, speedup=3.92
+
+Llama13B
+batch=0016: s=0.00179, TFLOP/s=005.609, GB/s=0091.841, speedup=25.23
+
+Llama33B
+batch=0016: s=0.00635, TFLOP/s=002.672, GB/s=0043.596, speedup=5.16
+
+Llama65B
+batch=0016: s=0.00245, TFLOP/s=010.501, GB/s=0170.923, speedup=15.48
+
+Falcon180B
+[W1215 19:30:08.890751160 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1117782016 bytes (free: 791347200, total: 6099369984).
+[W1215 19:30:08.977167841 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2235564032 bytes (free: 1569390592, total: 6099369984).
+[W1215 19:30:08.977396848 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2235564032 bytes (free: 1569390592, total: 6099369984).
+Traceback (most recent call last):
+  File "/home/yigit/Desktop/cc/marlin/reproduction/results/logs/bench_patched.py", line 118, in <module>
+    A, B, C, B_ref, s = get_problem(batch, layer[1], layer[0], groupsize)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yigit/Desktop/cc/marlin/reproduction/results/logs/bench_patched.py", line 30, in get_problem
+    B_ref = torch.randn((k, n), dtype=torch.half, device=dev)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.08 GiB. GPU 0 has a total capacity of 5.68 GiB of which 1.46 GiB is free. Process 1359 has 193.84 MiB memory in use. Process 30690 has 502.00 MiB memory in use. Including non-PyTorch memory, this process has 1.86 GiB memory in use. Of the allocated memory 1.55 GiB is allocated by PyTorch, and 175.46 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

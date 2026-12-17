@@ -1,0 +1,22 @@
+<section id="paperres">
+<h2>The paper: close to 3.9× on real layer shapes, 2.8× end to end in vLLM</h2>
+<div class="row" style="gap:56px">
+<div class="col fig" style="flex:0 0 780px">
+<img src="/_blob/b9cc132fba6a69ebe0e084e77e8f013b" alt="Paper Figure 9: speedup of MARLIN over FP16 at batch 16 on layer shapes of Llama 7B, 13B, 33B, 65B and Falcon 180B on A10, RTX 3090, A6000 and A100; most bars between 3.5 and 4, A100 lower" style="width:740px;height:369px">
+<p class="cap">Paper, Fig. 9: kernel speedup over FP16 at batch 16 on four GPUs. A100 is lower: its huge bandwidth makes fixed overheads matter.</p>
+</div>
+<div class="col">
+<table class="t" style="font-size:25px">
+<tr><th>Metric (A10, Llama-2-7B)</th><th class="n">Paper</th></tr>
+<tr><td>Kernel time, FP16 ÷ MARLIN, b = 1–16</td><td class="n">3.87×</td></tr>
+<tr><td>same, b = 32 / 64</td><td class="n">3.82 / 3.09×</td></tr>
+<tr><td>Decode time per token in vLLM, FP16 ÷ MARLIN, b = 1 / 16</td><td class="n">2.93 / 2.74×</td></tr>
+<tr><td>WikiText-2 perplexity, FP16 → INT4 (lower is better)</td><td class="n">5.12 → 5.27</td></tr>
+<tr><td>MMLU zero-shot accuracy %, FP16 → INT4 (higher is better)</td><td class="n">41.80 → 40.07</td></tr>
+</table>
+<p class="note" style="margin-top:16px">Perplexity = exp(average negative log-likelihood per token): 5.12 means the model is about as unsure as picking among 5 tokens. Accuracy rows from the authors’ repository README.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>End to end is lower than the kernel because attention, the LM head and other layers stay in FP16. Keep the MMLU row in mind; it comes back later.</aside>
+</section>

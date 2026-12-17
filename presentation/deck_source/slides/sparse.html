@@ -1,0 +1,23 @@
+<section id="sparse">
+<h2>Sparse-MARLIN adds 2:4 sparsity: half the weights are zero, and the hardware knows it</h2>
+<div class="row" style="gap:56px">
+<div class="col fig" style="flex:0 0 900px">
+<img src="/_blob/abe2491d71903c17fe1d4601d67e1ba2" alt="Paper Figure 7: Sparse-MARLIN weight layout, a 4-bit 2:4 sparse matrix is compressed to its non-zero values plus metadata indices, then packed into 32-bit words" style="height:410px;object-fit:cover;width:862px;margin:0 1px;box-sizing:border-box" data-crop="1.0618 48.663% 42.914%">
+<p class="cap">Paper, Fig. 7: keep 2 of every 4 values, plus a 2-bit index for each.</p>
+</div>
+<div class="col">
+<table class="t" style="font-size:26px">
+<tr><th>Per 4 weights</th><th class="n">bits</th></tr>
+<tr><td>2 kept values × 4 bit</td><td class="n">8</td></tr>
+<tr><td>2 indices × 2 bit (metadata)</td><td class="n">4</td></tr>
+<tr><td>per weight: 12 / 4</td><td class="n">3</td></tr>
+<tr><td>+ group scale, 16 / 128</td><td class="n">0.125</td></tr>
+<tr class="hl"><td><b>total</b>, ideal 16 / 3.125</td><td class="n">3.125 → 5.12×</td></tr>
+</table>
+<p style="margin-top:24px;font-size:28px"><span class="mono">mma.sp</span> needs the sparse matrix on the <b>left</b>, so C = A·B is computed as <span class="mono">Cᵀ = Bᵀ·Aᵀ</span>; Aᵀ is transposed on the fly in shared memory.</p>
+</div>
+</div>
+<p class="note" style="margin-top:16px">Accuracy of the paper’s sparse model needs SparseGPT pruning plus distillation fine-tuning.</p>
+<div class="pg"></div>
+<aside>2:4 sparsity is the course's structured sparsity topic. The weights B are the sparse operand, but in C = A·B they sit on the right; the sparse Tensor Core instruction wants the sparse operand first, so the kernel uses the transpose identity (AB)ᵀ = BᵀAᵀ. The transpose of A costs nothing: ldmatrix has a .trans option. Speed depends only on the format, so we can benchmark it with any 2:4 weights.</aside>
+</section>

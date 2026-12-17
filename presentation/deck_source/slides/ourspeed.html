@@ -1,0 +1,22 @@
+<section id="ourspeed">
+<h2>The 3.87× plateau reproduces; where it ends depends on FLOP per byte</h2>
+<div class="row" style="align-items:flex-start;gap:48px">
+<div class="col" style="flex:0 0 900px">
+<img src="/_blob/5b3008c13a15e4c11cc3ddfbe26428c5" alt="Our measurements: speedup of MARLIN over FP16 versus batch size on the 72k by 18k matrix for A10, A100, L4 and RTX 3060 Laptop, with the paper's A10 values as open circles. All GPUs are near 3.8 to 4 up to batch 16; the laptop drops at 32, A100 at 32, A10 at 64, L4 only at 128" style="width:900px;height:508px">
+<p class="note" style="margin-top:12px">A10: 3.97–3.99× up to b = 16, paper 3.87–3.89×. Slightly above 3.87× because MARLIN streams memory ~2.5% better than cuBLAS here.</p>
+</div>
+<div class="col">
+<p style="font-size:28px;margin-bottom:16px">Same rule as the A10’s 50: a 4-bit weight is 0.5 B, batch b needs 2b FLOP, so <b>b<sub>crit</sub> ≈ FLOP/B ÷ 4</b>.</p>
+<table class="t" style="font-size:25px">
+<tr><th>GPU</th><th class="n">FLOP/B</th><th class="n">b<sub>crit</sub></th><th class="n">drops at</th></tr>
+<tr><td>RTX 3060 Laptop*</td><td class="n">78</td><td class="n">≈ 20</td><td class="n">32</td></tr>
+<tr><td>A100 80GB</td><td class="n">153</td><td class="n">≈ 38</td><td class="n">32</td></tr>
+<tr class="hl"><td>A10</td><td class="n">208</td><td class="n">≈ 52</td><td class="n">64</td></tr>
+<tr><td>L4</td><td class="n">403</td><td class="n">≈ 100</td><td class="n">128</td></tr>
+</table>
+<p class="note" style="margin-top:12px">Datasheet FP16 Tensor Core peak ÷ bandwidth; *laptop measured. “Drops at” = first batch below 3.5×.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>This connects the roofline to data. The order in which the curves fall off matches the machine balance: laptop first, then A100 and A10, L4 last. Datasheet numbers: A10 125 TFLOP/s and 600 GB/s; A100 312 and 2039; L4 121 and 300. For the laptop the GeForce datasheet is ambiguous about FP32-accumulate rates, so I used our measured 24 TFLOP/s and 311 GB/s. At b = 64 our A10 gives 2.57 vs the paper's 3.09; the cloud A10 runs at lower clocks and we can't lock them.</aside>
+</section>

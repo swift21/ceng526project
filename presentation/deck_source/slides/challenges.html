@@ -1,0 +1,12 @@
+<section id="challenges">
+<h2>Four problems the paper names, and how MARLIN answers each</h2>
+<table class="t" style="font-size:27px">
+<tr><th style="width:44%">Problem (paper §3.3)</th><th>MARLIN’s answer (§3.4)</th></tr>
+<tr><td><b>1. Weights must be the only bottleneck.</b> Re-loading the FP16 activations A from DRAM would cost as much as the weights.</td><td>A stays in L2 and shared memory and is reused by all warps; weights are read exactly once and marked <b>evict-first</b> so they don’t push A out of L2.</td></tr>
+<tr><td><b>2. Loading must run at peak bandwidth</b> even though B is packed 4-bit data.</td><td><b>cp.async</b> 16-byte loads that skip L1, weights <b>reshuffled offline</b> so every load is contiguous, a <b>4-stage pipeline</b> to keep enough bytes in flight.</td></tr>
+<tr><td><b>3. At medium batch, math nearly costs as much as loading,</b> plus dequantization and scales.</td><td>Overlap everything: dequantize with <b>lop3</b> in registers while the next tiles load; Tensor Core math and the scale multiply interleaved; <b>bank-conflict-free</b> shared memory.</td></tr>
+<tr><td><b>4. Few rows (small M) leave little parallelism;</b> real layer shapes may not split evenly over the SMs.</td><td>Warps split the K dimension and keep their own accumulators; <b>striped partitioning</b> deals tiles evenly to all SMs, with a final FP16 reduction.</td></tr>
+</table>
+<div class="pg"></div>
+<aside>This is the map for the next three slides. Problems 1 and 2 are about memory (next slide), 3 and 4 about compute and work split (the tiling and reshuffle slides). The paper's wording: the kernel must stay memory-bound with the weight load as the only bottleneck, all the way up to medium batch sizes.</aside>
+</section>

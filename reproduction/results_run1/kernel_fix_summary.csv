@@ -1,0 +1,5 @@
+kernel,cases,passed,deterministic,worst_err
+original,60,23,23,0.06591796875
+fixA,60,23,23,0.07794189453125
+fixB,60,23,23,0.080078125
+fixC,60,60,60,0.0005173683166503906

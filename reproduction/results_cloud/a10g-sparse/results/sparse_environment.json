@@ -1,0 +1,7 @@
+{
+ "gpu": "NVIDIA A10",
+ "sms": 72,
+ "torch": "2.9.1+cu128",
+ "cuda": "12.8",
+ "sparse_marlin_commit": "69c618a"
+}

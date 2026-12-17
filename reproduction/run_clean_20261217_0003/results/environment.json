@@ -1,0 +1,22 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+ "compute_capability": "8.6",
+ "sms": 30,
+ "gpu_mem_gib": 5.68,
+ "l2_cache_mib": 3.0,
+ "max_sm_clock_mhz": "2100",
+ "max_mem_clock_mhz": "7001",
+ "power_limit_w": "[N/A]",
+ "driver": "620.85.02",
+ "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+ "os": "Linux-7.3.8-1-cachyos-x86_64-with-glibc2.44",
+ "python": "3.12.16",
+ "torch": "2.14.1+cu130",
+ "torch_cuda": "13.0",
+ "nvcc": "13.5, V13.5.79",
+ "gcc": "16.2.1",
+ "transformers": "4.36.2",
+ "datasets": "2.19.2",
+ "marlin_commit": "1f25790",
+ "marlin_pkg": "/home/yigit/anaconda3/envs/marlin/lib/python3.12/site-packages/marlin/__init__.py"
+}

@@ -1,0 +1,13 @@
+          cases  passed  deterministic  worst_err
+kernel                                           
+original     60      50             35   0.004539
+fixA         60      54             38   0.004002
+fixB         60      53             39   0.005524
+fixC         60      60             60   0.000518
+       original_ms  fixA_ms  fixB_ms  fixC_ms  fixA_slowdown_%  fixB_slowdown_%  fixC_slowdown_%
+batch                                                                                           
+1            0.413    0.414    0.414    0.415            0.198            0.254            0.495
+16           0.418    0.418    0.418    0.418            0.053            0.030            0.140
+32           0.480    0.469    0.469    0.472           -2.267           -2.232           -1.583
+64           0.776    0.769    0.767    0.756           -0.924           -1.073           -2.487
+128          1.524    1.525    1.525    1.503            0.046            0.077           -1.405

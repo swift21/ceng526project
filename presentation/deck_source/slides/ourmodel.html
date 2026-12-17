@@ -1,0 +1,17 @@
+<section id="ourmodel">
+<h2>On real layers and full models, the numbers land next to the paper’s</h2>
+<table class="t" style="font-size:28px">
+<tr><th>Metric</th><th>Model, GPU</th><th class="n">Paper</th><th class="n">Ours</th></tr>
+<tr><td>Kernel time, FP16 ÷ MARLIN, on real layer shapes, b = 16</td><td>7B–180B shapes, A10</td><td class="n">3.69–3.85×</td><td class="n">3.61–3.85×</td></tr>
+<tr><td>WikiText-2 perplexity, FP16 (lower is better)</td><td>Llama-2-7B, A10</td><td class="n">5.12</td><td class="n">5.12</td></tr>
+<tr class="hl"><td>WikiText-2 perplexity, GPTQ INT4</td><td>Llama-2-7B, A10</td><td class="n">5.27</td><td class="n">5.26</td></tr>
+<tr><td>WikiText-2 perplexity, FP16 → GPTQ INT4</td><td>Llama-2-13B, A100</td><td class="n">4.57 → 4.67</td><td class="n">4.57 → 4.68</td></tr>
+<tr><td>WikiText-2 perplexity, FP16 → GPTQ INT4</td><td>TinyLlama 1.1B, laptop</td><td class="n">—</td><td class="n">7.77 → 8.15</td></tr>
+</table>
+<div class="row" style="margin-top:48px;gap:72px;flex:0 0 auto">
+<div class="col"><p><b>Perplexity</b> = exp(mean negative log-likelihood per token) on the WikiText-2 test set, 2048-token windows. 5.12 ≈ “as unsure as choosing among 5 tokens”.</p></div>
+<div class="col"><p>These INT4 numbers use <b>exact dequantization in PyTorch</b>, the way the paper’s table was made, not the MARLIN kernel. Keep that in mind.</p></div>
+</div>
+<div class="pg"></div>
+<aside>The accuracy side of the paper is GPTQ's, not MARLIN's: MARLIN should give the same numbers as exact math. Whether it does is the topic two slides from now. TinyLlama has no paper counterpart; it is the local sanity check.</aside>
+</section>

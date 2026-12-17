@@ -1,0 +1,18 @@
+<section id="setup">
+<h2>Reproduction: the authors’ code on my laptop and three cloud GPUs</h2>
+<table class="t" style="font-size:27px">
+<tr><th>GPU</th><th>Where</th><th>In the paper?</th><th class="n">FP16 TFLOP/s</th><th class="n">GB/s</th><th class="n">FLOP/B</th><th>Model</th></tr>
+<tr><td><b>RTX 3060 Laptop</b></td><td>local</td><td>no (GeForce Ampere, like the 3090)</td><td class="n">24</td><td class="n">311</td><td class="n">≈ 78</td><td>TinyLlama 1.1B</td></tr>
+<tr><td><b>A10</b></td><td>Modal</td><td>yes, the main GPU</td><td class="n">77</td><td class="n">506</td><td class="n">≈ 152</td><td>Llama-2-7B</td></tr>
+<tr><td><b>A100 80GB</b></td><td>Modal</td><td>yes</td><td class="n">236</td><td class="n">1649</td><td class="n">≈ 143</td><td>Llama-2-13B</td></tr>
+<tr><td><b>L4</b></td><td>Modal</td><td>no (Ada, newer)</td><td class="n">54</td><td class="n">262</td><td class="n">≈ 206</td><td>kernels only</td></tr>
+</table>
+<p class="note" style="margin-top:12px">TFLOP/s and GB/s are measured on each card, not datasheet values.</p>
+<div class="row" style="margin-top:20px;gap:72px">
+<div class="col"><h3>Why TinyLlama locally</h3><p style="font-size:28px">The laptop has 6 GB. Llama-2-7B needs 13.5 GB in FP16, and GPTQ and the FP16 baseline both need it. TinyLlama has the same Llama architecture in 2.2 GB.</p></div>
+<div class="col"><h3>Why an L4</h3><p style="font-size:28px">Not in the paper. Highest compute per byte of the four (≈ 400 FLOP/B on the datasheet), so the roofline predicts its 3.87× lasts to the largest batch. Also a newer architecture to test the bug on.</p></div>
+<div class="col"><h3>Code and cost</h3><p style="font-size:28px">MARLIN and Sparse-Marlin repos unchanged, one notebook drives everything. GPTQ calibrated on C4: the paper’s RedPajama sample is no longer accessible. About $15 of cloud credit.</p></div>
+</div>
+<div class="pg"></div>
+<aside>The laptop is the "this hardware" requirement. The cloud A10 is the closest match to the paper, and it turned out to be the very same GPU model. The L4 tests the roofline prediction from the other side: a GPU where the 4-bit speedup should survive to a much larger batch. The 7B and 13B accuracy runs moved to the cloud because they need the FP16 model in memory.</aside>
+</section>

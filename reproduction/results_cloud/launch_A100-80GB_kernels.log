@@ -1,0 +1,39 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-9x9IoMYl7RWT2T5joVC1bT
+✓ Created objects.
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/modal_run.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/run_gptq.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/repro_utils.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/marlin_reproduction.py
+├── ✓ Uploaded 
+│   /home/yigit/Desktop/cc/marlin/data/c4-validation.00000-of-00008.json.gz
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/kernel_fix
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/marlin
+└── ✓ Created Function job.
+[budget] spent so far (est.) $4.73; this job worst case $2.50; cap $20.00
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+>> nvidia-smi
+   exit 0
+>> jupytext --to ipynb marlin_reproduction.py -o /root/out/marlin_reproduction.ipynb
+   exit 0
+>> jupyter nbconvert --to notebook --execute --inplace --allow-errors --ExecutePreprocessor.timeout=-1 --ExecutePreprocessor.kernel_name=marlin /root/out/marlin_reproduction.ipynb
+   exit 0
+[done] results in /home/yigit/Desktop/cc/marlin/reproduction/results_cloud/a100-80gb-kernels
+[budget] this job ~$0.40; total est. $6.13 of $20.00 cap
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-9x9IoMYl7RWT2T5joVC1bT

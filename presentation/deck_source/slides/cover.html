@@ -1,0 +1,12 @@
+<section id="cover" style="justify-content:space-between">
+<div>
+<p class="mono" style="font-size:28px;color:#C2491F;margin:0 0 40px 0">Frantar, Castro, Chen, Hoefler, Alistarh — PPoPP 2025 · arXiv 2408.11743</p>
+<h1 style="max-width:1500px">MARLIN: making 4-bit LLM weights actually run 4× faster</h1>
+<p style="font-size:36px;margin-top:40px;max-width:1300px">Mixed-precision FP16 × INT4 matrix multiplication for batched inference: the paper, and a reproduction on four GPUs</p>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<p style="margin:0;font-size:28px">Yiğit Eren Durmaz - 333078047 - CENG526 High Performance Artificial Intelligence</p>
+<p class="mono" style="margin:0;font-size:24px;color:#6B7280">[date]</p>
+</div>
+<aside>Introduce: MARLIN is a GPU kernel, not a quantization method. It takes weights that GPTQ already compressed to 4 bits and makes the matrix multiply with them run close to 4x faster, even when serving many users at once. I reproduced it on my laptop and three cloud GPUs.</aside>
+</section>

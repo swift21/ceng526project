@@ -1,0 +1,49 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-X04i7S2KnIWfeXTJSriGLg
+✓ Created objects.
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/modal_run.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/marlin_reproduction.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/kernel_fix
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/run_gptq.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/repro_utils.py
+├── ✓ Uploaded 
+│   /home/yigit/Desktop/cc/marlin/data/c4-validation.00000-of-00008.json.gz
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/marlin
+└── ✓ Created Function job.
+[budget] spent so far (est.) $2.65; this job worst case $3.85; cap $20.00
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+>> nvidia-smi
+   exit 0
+
+[1AFetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]
+[1AFetching 10 files:  80%|████████  | 8/10 [00:01<00:00,  6.72it/s]
+[1AFetching 10 files:  80%|████████  | 8/10 [00:20<00:05,  2.50s/it]
+[1AFetching 10 files:  90%|█████████ | 9/10 [00:51<00:05,  5.73s/it]
+[1AFetching 10 files: 100%|██████████| 10/10 [00:58<00:00,  5.81s/it]
+[1AFetching 10 files: 100%|██████████| 10/10 [00:58<00:00,  5.81s/it]
+cached gptq_fp16.log
+cached gptq_int4.log
+cached rtn_int4.log
+>> jupytext --to ipynb marlin_reproduction.py -o /root/out/marlin_reproduction.ipynb
+   exit 0
+>> jupyter nbconvert --to notebook --execute --inplace --allow-errors --ExecutePreprocessor.timeout=-1 --ExecutePreprocessor.kernel_name=marlin /root/out/marlin_reproduction.ipynb
+   exit 0
+[done] results in /home/yigit/Desktop/cc/marlin/reproduction/results_cloud/a10g-full-llama2
+[budget] this job ~$0.62; total est. $3.27 of $20.00 cap
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-X04i7S2KnIWfeXTJSriGLg

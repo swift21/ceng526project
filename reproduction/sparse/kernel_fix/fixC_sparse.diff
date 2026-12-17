@@ -1,0 +1,19 @@
+333,334c333,336
+<       // Only fetch scales if this tile starts a new group
+<       if (group_blocks != -1 && pipe % (group_blocks / thread_k_blocks) == 0) {
+---
+>       // FIX(C), same as for dense MARLIN: fetch the group scales into *every* stage and advance to the next group
+>       // after its last tile. Originally, stages sharing a group read the first stage's copy, which the pipeline can
+>       // overwrite with the next group's scales while slower warps still read it (groupsize 128, thread_k 64).
+>       if (group_blocks != -1) {
+338c340,341
+<         s_gl_rd += s_gl_rd_delta;
+---
+>         if ((pipe + 1) % (group_blocks / thread_k_blocks) == 0)
+>           s_gl_rd += s_gl_rd_delta;
+364,366c367
+<       int4 *sh_s_stage =
+<           sh_s + s_sh_stage * ((group_blocks / thread_k_blocks) *
+<                                (pipe / (group_blocks / thread_k_blocks)));
+---
+>       int4 *sh_s_stage = sh_s + s_sh_stage * pipe; // FIX(C): each stage reads its own copy

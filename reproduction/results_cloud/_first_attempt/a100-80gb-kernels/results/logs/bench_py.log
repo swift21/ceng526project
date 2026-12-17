@@ -1,0 +1,27 @@
+groupsize=128
+
+ideal
+batch=0001: s=0.00095, TFLOP/s=006.415, GB/s=1654.136, speedup=3.63
+batch=0002: s=0.00095, TFLOP/s=012.843, GB/s=1656.166, speedup=3.59
+batch=0004: s=0.00095, TFLOP/s=025.681, GB/s=1656.373, speedup=3.67
+batch=0008: s=0.00095, TFLOP/s=051.274, GB/s=1654.718, speedup=3.67
+batch=0016: s=0.00095, TFLOP/s=103.126, GB/s=1666.363, speedup=3.70
+batch=0032: s=0.00118, TFLOP/s=165.300, GB/s=1339.237, speedup=3.11
+batch=0064: s=0.00209, TFLOP/s=187.346, GB/s=0763.159, speedup=1.74
+batch=0128: s=0.00417, TFLOP/s=187.590, GB/s=0386.317, speedup=0.98
+
+Llama7B
+batch=0016: s=0.00012, TFLOP/s=054.306, GB/s=0892.767, speedup=2.44
+
+Llama13B
+batch=0016: s=0.00015, TFLOP/s=067.058, GB/s=1098.005, speedup=2.99
+
+Llama33B
+batch=0016: s=0.00022, TFLOP/s=077.937, GB/s=1271.444, speedup=3.16
+
+Llama65B
+batch=0016: s=0.00031, TFLOP/s=083.856, GB/s=1364.848, speedup=3.29
+
+Falcon180B
+batch=0016: s=0.00073, TFLOP/s=097.590, GB/s=1580.368, speedup=3.58
+

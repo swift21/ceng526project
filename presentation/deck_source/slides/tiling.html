@@ -1,0 +1,17 @@
+<section id="tiling" style="--x:0">
+<h2>Tile the work so every SM, warp and shared-memory bank stays busy</h2>
+<div class="row" style="gap:56px">
+<div class="col">
+<p style="font-size:32px"><b>Tiling.</b> Warps split a tile and keep their own accumulators, so none waits for another.</p>
+<p style="font-size:32px"><b>No bank conflicts.</b> Shared-memory tiles use an XOR swizzle, so a warp’s 32 lanes hit 32 different banks.</p>
+<p style="font-size:32px"><b>Fast dequant.</b> <span class="mono">lop3</span> bit tricks turn INT4 into FP16 in a few instructions.</p>
+<p style="margin:0;font-size:32px"><b>Striped partitioning.</b> Tiles are dealt to SMs in stripes, so odd shapes leave no SM idle.</p>
+</div>
+<div style="flex:0 0 760px;display:flex;flex-direction:column;gap:24px">
+<div class="fig" style="padding:16px"><img src="/_blob/753a87176ffe9bc0d45194e3456a681c" alt="Paper Figure 4: warp layout, four warps share an activation tile, each owns part of the weight tile and keeps replicated accumulators" style="width:460px;height:300px"><p class="cap" style="margin-top:8px">Paper, Fig. 4: warp layout.</p></div>
+<div class="fig" style="padding:16px;flex-direction:row;gap:24px;align-items:center"><img src="/_blob/af513437e82c5787b0bcf0ecb353b93c" alt="Paper Figure 5: striped partitioning, weight tiles numbered 1 to 7 are split across SMs in stripes that may overlap output columns" style="width:260px;height:237px"><p class="cap" style="margin:0">Paper, Fig. 5: striped partitioning; shared output columns are reduced in FP16 at the end.</p></div>
+</div>
+</div>
+<div class="pg"></div>
+<aside>These map to the CUDA optimization lectures: tiling, warp-level work split, shared-memory bank conflicts, vectorized 16-byte loads. The swizzle is the standard fix for bank conflicts we saw in class; MARLIN applies it to the A tile. Striped partitioning is similar to stream-K: it balances work when the number of tiles is not a multiple of the SM count.</aside>
+</section>

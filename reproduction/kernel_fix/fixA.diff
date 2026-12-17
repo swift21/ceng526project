@@ -1,0 +1,3 @@
+695a696,697
+>         __syncthreads(); // FIX(A): all warps must finish reading the write_result()/reduction staging area
+>                          // in shared memory before start_pipes() issues cp.async writes into it

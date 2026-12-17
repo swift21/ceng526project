@@ -1,0 +1,11 @@
+<section id="takeaway">
+<h2>My assessment</h2>
+<div class="row" style="gap:72px;flex:0 0 auto">
+<div class="col rule"><h3 style="font-size:42px;margin-bottom:20px">The speed claim holds</h3><p style="font-size:36px">On four GPUs, MARLIN reaches the roofline’s 3.87× up to the batch size the FLOP/byte ratio allows, and Sparse-MARLIN 5.2×.</p></div>
+<div class="col rule"><h3 style="font-size:42px;margin-bottom:20px">The accuracy claim needs a fix</h3><p style="font-size:36px">The shipped kernel is wrong for batch &gt; 16 with groups. A small fix restores exact results at no speed cost.</p></div>
+<div class="col rule"><h3 style="font-size:42px;margin-bottom:20px">Where it won’t help</h3><p style="font-size:36px">Prefill and large batches (compute-bound), small models where FP16 parts dominate, GPUs before Ampere.</p></div>
+</div>
+<p style="margin-top:auto;font-size:28px">Code, results and the fix: [repository link]</p>
+<div class="pg"></div>
+<aside>Close with the one-line summary: the kernel engineering is excellent and reproducible, and the bug shows why you should test a fast kernel against exact math at every shape, not only the ones you benchmark. Then open for questions.</aside>
+</section>

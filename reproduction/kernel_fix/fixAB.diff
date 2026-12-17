@@ -1,0 +1,5 @@
+657a658
+>       __syncthreads(); // FIX(B), from IST-DASLab/marlin#42: finish shared-A reads before smem is reused
+695a697,698
+>         __syncthreads(); // FIX(A): all warps must finish reading the write_result()/reduction staging area
+>                          // in shared memory before start_pipes() issues cp.async writes into it

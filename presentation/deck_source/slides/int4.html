@@ -1,0 +1,30 @@
+<section id="int4">
+<h2>Weight-only INT4: 4 bits in memory, FP16 in the Tensor Cores</h2>
+<div class="fig" style="padding:20px 40px">
+<img src="/_blob/c82a735e26492fac44ff1659eb5546d2" alt="Course slide 39 diagram: INT4 weights in GPU memory at 0.5 byte each are loaded, multiplied by a scale in registers to FP16, then fed to a Tensor Core matmul with FP16 activations, all in one fused kernel" style="width:1300px;height:280px">
+<p class="cap" style="margin-top:8px">Lecture 08, slide 39: one fused kernel, memory traffic of 4-bit weights, math in FP16. “At large batches the extra dequantization work cuts the gain.”</p>
+</div>
+<div style="display:flex;gap:20px;margin-top:32px;align-items:stretch">
+<div class="box off" style="flex:0 0 1000px;display:flex;flex-direction:column">
+<p class="tag">OFFLINE · ONCE, BEFORE SERVING</p>
+<div style="display:flex;gap:14px;flex:1">
+<div class="box" style="flex:1"><p><b>GPTQ</b> rounds each FP16 weight to 4 bits, one FP16 scale per 128 weights</p></div>
+<div class="arrow">→</div>
+<div class="box" style="flex:1"><p><b>Reshuffle</b> into Tensor Core order, interleave nibbles</p></div>
+<div class="arrow">→</div>
+<div class="box" style="flex:1"><p><b>Pack</b> 8 INT4 values per 32-bit word</p></div>
+</div>
+</div>
+<div class="box" style="flex:1;display:flex;flex-direction:column">
+<p class="tag" style="color:#2B6CB0">RUNTIME · EVERY MATMUL</p>
+<div style="display:flex;gap:14px;flex:1">
+<div class="box" style="flex:1"><p><b>Stream</b> INT4 from DRAM</p></div>
+<div class="arrow">→</div>
+<div class="box" style="flex:1"><p><b>Dequant</b> × scale, FP16 <span class="mono">mma</span></p></div>
+</div>
+</div>
+</div>
+<p style="margin:28px 0 0 0">4 bits + 16 / 128 for the scale = <b>4.125 bits</b> per weight, so the ideal speedup is 16 / 4.125 = <b class="accent">3.87×</b>, not 4×.</p>
+<div class="pg"></div>
+<aside>The course slide shows the general idea; MARLIN is one specific, heavily optimized kernel of that kind. It does not change GPTQ, it only executes the matmul. Everything in the orange box happens once when the checkpoint is converted; only the blue part costs time during inference.</aside>
+</section>

@@ -1,0 +1,42 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-1ilEfZGdfOD8PpDH4Psbxq
+✓ Created objects.
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/modal_run.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/sparse/sparse_repro.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/marlin_reproduction.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/run_marlin_ppl.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/run_mmlu.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/sparse/kernel_fix
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/run_gptq.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/repro_utils.py
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/reproduction/kernel_fix
+├── ✓ Uploaded 
+│   /home/yigit/Desktop/cc/marlin/data/c4-validation.00000-of-00008.json.gz
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/sparse_marlin
+├── ✓ Uploaded /home/yigit/Desktop/cc/marlin/marlin
+└── ✓ Created Function job.
+[budget] spent so far (est.) $17.20; this job worst case $1.10; cap $20.00
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+>> nvidia-smi
+   exit 0
+>> python -u sparse/sparse_repro.py
+   exit 0
+[done] results in /home/yigit/Desktop/cc/marlin/reproduction/results_cloud/a10g-sparse
+[budget] this job ~$0.16; total est. $16.31 of $20.00 cap
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-1ilEfZGdfOD8PpDH4Psbxq

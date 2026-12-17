@@ -1,0 +1,22 @@
+{
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "compute_capability": "8.0",
+ "sms": 108,
+ "gpu_mem_gib": 79.28,
+ "l2_cache_mib": 40.0,
+ "max_sm_clock_mhz": "1410",
+ "max_mem_clock_mhz": "1593",
+ "power_limit_w": "400.00",
+ "driver": "620.70.10",
+ "cpu": "unknown",
+ "os": "Linux-4.19.0-gvisor-x86_64-with-glibc2.35",
+ "python": "3.12.15",
+ "torch": "2.9.1+cu128",
+ "torch_cuda": "12.8",
+ "nvcc": "12.8, V12.8.93",
+ "gcc": "11.4.0",
+ "transformers": "4.36.2",
+ "datasets": "2.19.2",
+ "marlin_commit": "1f25790",
+ "marlin_pkg": "/usr/local/lib/python3.12/site-packages/marlin/__init__.py"
+}

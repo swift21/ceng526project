@@ -1,0 +1,12 @@
+<section id="e2e">
+<h2>End to end, decoding is 2–2.8× faster at small batch, as in the paper</h2>
+<div class="fig" style="padding:16px 24px">
+<img src="/_blob/8d1f1b4eee3cd8fa7591e6004cd9ca34" alt="Two line charts of end-to-end decode speedup of MARLIN over FP16 versus batch size 1 to 128. Left, A10 with Llama-2-7B: ours 2.84 at batch 1 falling to 1.18 at 128, the paper's vLLM numbers slightly higher, 2.93 to 1.20. Right, our RTX 3060 Laptop with TinyLlama: 2.09 at batch 1 to 1.13 at 128, next to the paper's RTX 3090 with Llama-2-7B, 2.69 to 1.11" style="width:1250px;height:500px">
+</div>
+<div class="row" style="margin-top:24px;gap:72px;flex:0 0 auto">
+<div class="col"><p style="font-size:28px"><b>Metric:</b> time per generated token, FP16 ÷ MARLIN (64-token prompt, tokens 2–64 timed).</p></div>
+<div class="col"><p style="font-size:28px"><b>Gap:</b> paper uses vLLM, we a plain PyTorch decoder with slower attention. The laptop runs a 1.1B model, where the FP16 LM head is a larger share.</p></div>
+</div>
+<div class="pg"></div>
+<aside>End to end is always below the kernel's 3.87 because attention, layer norms and the LM head stay in FP16. Both curves end near 1.1 to 1.2 at batch 128, where decode is compute-bound and 4-bit weights no longer save time. The laptop is compared with the paper's 3090, the closest GPU in the paper: both are GeForce Ampere.</aside>
+</section>
