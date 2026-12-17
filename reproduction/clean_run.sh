@@ -5,7 +5,7 @@
 #   bash ~/Desktop/cc/marlin/reproduction/clean_run.sh
 #
 # Writes everything to a NEW folder run_clean_<date>/ (results/, figures/, executed notebook);
-# existing results are never touched. Takes ~35-45 min. Sleep and lid-close suspend are blocked while it runs.
+# existing results are never touched. Takes ~12 min (notebook only; GPTQ checkpoints must exist). Sleep and lid-close suspend are blocked while it runs.
 set -u
 cd "$(dirname "$(readlink -f "$0")")"
 HERE=$PWD

@@ -40,7 +40,8 @@ ax2.text(0,6.1,'numbers = position in the Tensor Core B-fragment of that thread'
 fig.savefig('reshuffle.png',facecolor='white'); plt.close(fig)
 
 # ---------- e2e charts ----------
-R='/home/yigit/Desktop/cc/marlin/reproduction/'
+import os
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','reproduction')+'/'
 a=pd.read_csv(R+'results_cloud/a10g-full-llama2/results/table2_e2e.csv')
 l=pd.read_csv(R+'run_clean_20261217_0003/results/table2_e2e.csv')
 fig,axs=plt.subplots(1,2,figsize=(16,6.4),dpi=150,sharey=True)

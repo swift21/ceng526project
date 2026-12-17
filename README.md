@@ -54,7 +54,7 @@ The paper used a 2024 software stack; ours is newer (see §6).
 marlin/            authors' MARLIN repository (unmodified; cloned by the setup commands, not in this repo)
 sparse_marlin/     authors' Sparse-MARLIN repository (unmodified; cloned by the setup commands)
 data/              C4 validation shard (downloaded by the setup commands; replaces RedPajama)
-presentation/      slides (PDF), slide sources and figures
+presentation/      slide sources (HTML) and figures; the slides PDF is submitted separately
 reproduction/
   marlin_reproduction.py / .ipynb   the notebook (jupytext "percent" format; .ipynb is the executed local run)
   repro_utils.py    timing, telemetry, problem generation, perplexity, CUDA-graph decoder
@@ -98,6 +98,7 @@ one. `sparse/sparse_repro.py` compiles it on the fly under a different module na
 cd reproduction
 M=$(python -c "from huggingface_hub import snapshot_download as s; print(s('TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T'))")
 # 1. authors' GPTQ variant (~10 min): FP16 baseline, GPTQ INT4 + Marlin checkpoint export, RTN baseline
+mkdir -p results/logs checkpoints
 SEQLEN=2048 python run_gptq.py $M --wbits 16                 > results/logs/gptq_fp16.log
 SEQLEN=2048 python run_gptq.py $M --wbits 4 --save checkpoints/tinyllama > results/logs/gptq_int4.log
 SEQLEN=2048 python run_gptq.py $M --wbits 4 --nearest        > results/logs/rtn_int4.log
@@ -106,7 +107,8 @@ bash clean_run.sh                       # or: jupyter nbconvert --to notebook --
 # 3. Sparse-MARLIN (~3 min)
 cd sparse && python sparse_repro.py     # OUT_DIR=... to choose the output folder
 ```
-`clean_run.sh` writes to a new `run_clean_<date>/` folder and blocks sleep while running. For the cleanest timings
+`clean_run.sh` writes to a new `run_clean_<date>/` folder and blocks sleep while running (it assumes the conda env
+at `~/anaconda3/envs/marlin` and systemd; elsewhere use the `nbconvert` command). For the cleanest timings
 start it from a text console with the desktop stopped (`sudo systemctl stop sddm`).
 
 ### Cloud reproduction (Modal)
@@ -164,7 +166,10 @@ at the lower clock.
 
 ### 5.4 Roofline (paper Fig. 11)
 `fig11_roofline.png` in each results folder. Same picture as the paper: memory-bound below batch ≈ 20 (laptop) /
-≈ 38 (A10), compute-bound above, MARLIN close to both roofs for large matrices.
+≈ 38 (A10), compute-bound above, MARLIN close to both roofs for large matrices. These crossovers use our
+*measured* FLOP/B (§1). The slides' critical-batch table uses *datasheet* peaks (A10 125 TFLOP/s / 600 GB/s → ≈ 52,
+the paper's “≈ 50”; A100 ≈ 38; L4 ≈ 100) and measured values for the laptop; both bracket the batch where the
+measured speedup starts to drop.
 
 ### 5.5 End-to-end decode speedup (paper Table 2 / Fig. 14; 64 prompt tokens, time for tokens 2–64)
 
