@@ -54,7 +54,7 @@ The paper used a 2024 software stack; ours is newer (see §6).
 marlin/            authors' MARLIN repository (unmodified; cloned by the setup commands, not in this repo)
 sparse_marlin/     authors' Sparse-MARLIN repository (unmodified; cloned by the setup commands)
 data/              C4 validation shard (downloaded by the setup commands; replaces RedPajama)
-presentation/      slide sources (HTML) and figures; the slides PDF is submitted separately
+presentation/      MARLIN_slides.pdf (the talk), slide sources (HTML) and figures
 reproduction/
   marlin_reproduction.py / .ipynb   the notebook (jupytext "percent" format; .ipynb is the executed local run)
   repro_utils.py    timing, telemetry, problem generation, perplexity, CUDA-graph decoder
