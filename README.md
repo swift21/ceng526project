@@ -168,7 +168,7 @@ at the lower clock.
 `fig11_roofline.png` in each results folder. Same picture as the paper: memory-bound below batch ≈ 20 (laptop) /
 ≈ 38 (A10), compute-bound above, MARLIN close to both roofs for large matrices. These crossovers use our
 *measured* FLOP/B (§1). The slides' critical-batch table uses *datasheet* peaks (A10 125 TFLOP/s / 600 GB/s → ≈ 52,
-the paper's “≈ 50”; A100 ≈ 38; L4 ≈ 100) and measured values for the laptop; both bracket the batch where the
+the paper's “≈ 50”; A100 80GB PCIe 312 TFLOP/s / 1935 GB/s → ≈ 40; L4 ≈ 100) and measured values for the laptop; both bracket the batch where the
 measured speedup starts to drop.
 
 ### 5.5 End-to-end decode speedup (paper Table 2 / Fig. 14; 64 prompt tokens, time for tokens 2–64)
